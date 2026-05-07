@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 794px;
+    height: 1123px;
+    background: #f5f4f3;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+  }
+  .cover {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+  }
+  .layer-1 {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(113,31,194,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(113,31,194,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .anchor-line {
+    position: absolute;
+    left: 12%;
+    top: 10%;
+    height: 80%;
+    width: 6px;
+    background: #711fc2;
+    border-radius: 3px;
+  }
+  .layer-2 {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .meta-line {
+    position: absolute;
+    left: calc(12% + 30px);
+    top: 75%;
+    width: 250px;
+    height: 1px;
+    background: rgba(113,31,194,0.3);
+  }
+  .layer-3 {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 0;
+  }
+  .content-left {
+    position: absolute;
+    left: calc(12% + 40px);
+    top: 15%;
+    width: 55%;
+  }
+  .kicker {
+    font-size: 13pt;
+    font-weight: 400;
+    letter-spacing: 4pt;
+    color: #711fc2;
+    opacity: 0.6;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: 52pt;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #22211e;
+    margin-bottom: 30px;
+  }
+  .summary {
+    font-size: 15pt;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #5a5854;
+    max-width: 90%;
+  }
+  .meta {
+    position: absolute;
+    left: calc(12% + 40px);
+    top: 76%;
+  }
+  .meta-text {
+    font-size: 13pt;
+    font-weight: 400;
+    color: #89857d;
+    letter-spacing: 1pt;
+  }
+  .footer {
+    position: absolute;
+    bottom: 5%;
+    left: calc(12% + 40px);
+    right: 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-size: 11pt;
+    font-weight: 400;
+    letter-spacing: 2pt;
+    color: #711fc2;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+  .price-badge {
+    position: absolute;
+    right: 8%;
+    top: 20%;
+    text-align: center;
+  }
+  .price-big {
+    font-size: 72pt;
+    font-weight: 900;
+    color: #711fc2;
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .price-label {
+    font-size: 10pt;
+    font-weight: 400;
+    letter-spacing: 2pt;
+    color: #89857d;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="layer-1">
+    <div class="grid-bg"></div>
+    <div class="anchor-line"></div>
+  </div>
+  <div class="layer-2">
+    <div class="meta-line"></div>
+  </div>
+  <div class="layer-3">
+    <div class="content-left">
+      <div class="kicker">Lean SaaS Launch Budget</div>
+      <div class="hero-title">Try Unsigned,<br>Pay to Save</div>
+      <div class="summary">A zero-cost launch strategy for a portfolio creator product. Detailed monthly budget breakdown, the anonymous-to-paid conversion model, and a path to profitability on free-tier infrastructure.</div>
+    </div>
+    <div class="meta">
+      <div class="meta-text">May 2026 &nbsp;|&nbsp; Confidential</div>
+    </div>
+    <div class="price-badge">
+      <div class="price-big">$0</div>
+      <div class="price-label">Month One Cost</div>
+    </div>
+    <div class="footer">
+      <div class="footer-text">Portfolio Creator Project</div>
+      <div class="footer-text">Business Plan v1.0</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
