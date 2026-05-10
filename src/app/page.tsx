@@ -4,9 +4,12 @@ import { useAppStore } from "@/lib/store";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
+import HowItWorks from "@/components/landing/HowItWorks";
 import Features from "@/components/landing/Features";
 import TemplateGallery from "@/components/landing/TemplateGallery";
+import Testimonials from "@/components/landing/Testimonials";
 import PricingSection from "@/components/landing/PricingSection";
+import CTASection from "@/components/landing/CTASection";
 import Footer from "@/components/landing/Footer";
 import BuilderHeader from "@/components/builder/BuilderHeader";
 import TemplateSelector from "@/components/builder/TemplateSelector";
@@ -33,9 +36,12 @@ export default function Home() {
             <Navbar />
             <main className="flex-1">
               <Hero />
+              <HowItWorks />
               <Features />
               <TemplateGallery />
+              <Testimonials />
               <PricingSection />
+              <CTASection />
             </main>
             <Footer />
           </motion.div>

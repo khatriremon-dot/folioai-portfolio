@@ -28,6 +28,12 @@ export default function PreviewPanel() {
     if (templateId === "creative") {
       return renderCreativeLayout();
     }
+    if (templateId === "bold") {
+      return renderBoldLayout();
+    }
+    if (templateId === "elegant") {
+      return renderElegantLayout();
+    }
     return renderMinimalLayout();
   };
 
@@ -386,6 +392,187 @@ export default function PreviewPanel() {
                   <p className="text-[8px] text-gray-400 mt-0.5">
                     {exp.description}
                   </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const renderBoldLayout = () => (
+    <div className="min-h-full bg-white">
+      {/* Bold header with full-width accent */}
+      <div
+        className="p-5 text-white"
+        style={{
+          background: `linear-gradient(135deg, ${accentColor}, ${accentColor}cc)`,
+        }}
+      >
+        <h1 className="text-xl font-black tracking-tight">
+          {name || "Your Name"}
+        </h1>
+        <p className="text-xs mt-1 font-semibold opacity-90">{title}</p>
+        <div className="w-6 h-0.5 bg-white/40 mt-2" />
+      </div>
+
+      <div className="p-4 space-y-4">
+        {/* Bio */}
+        <p className="text-[10px] text-gray-500 leading-relaxed">{bio}</p>
+
+        {/* Skills - bold filled tags */}
+        {skills.length > 0 && (
+          <div>
+            <h2 className="text-[11px] font-black uppercase tracking-wider mb-2">
+              Skills
+            </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-2.5 py-1 text-[9px] rounded-sm font-bold text-white"
+                  style={{ backgroundColor: accentColor }}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Projects - cards with left accent */}
+        {projects.length > 0 && (
+          <div>
+            <h2 className="text-[11px] font-black uppercase tracking-wider mb-2">
+              Work
+            </h2>
+            <div className="space-y-2">
+              {projects.map((project, i) => (
+                <div
+                  key={i}
+                  className="rounded-lg overflow-hidden"
+                  style={{ borderLeft: `3px solid ${accentColor}` }}
+                >
+                  <div className="p-3 bg-gray-50">
+                    <h3 className="text-[11px] font-bold">{project.title || "Untitled"}</h3>
+                    <p className="text-[9px] text-gray-500 mt-1">{project.description}</p>
+                    {project.tech && (
+                      <p className="text-[9px] mt-1 font-medium" style={{ color: accentColor }}>
+                        {project.tech}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Experience - timeline */}
+        {experience.length > 0 && (
+          <div>
+            <h2 className="text-[11px] font-black uppercase tracking-wider mb-2">
+              Journey
+            </h2>
+            <div className="relative pl-4 border-l-2 space-y-3" style={{ borderColor: accentColor + "30" }}>
+              {experience.map((exp, i) => (
+                <div key={i} className="relative">
+                  <div
+                    className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full border-2 border-white"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                  <h3 className="text-[11px] font-bold">{exp.role || "Role"}</h3>
+                  <p className="text-[9px] text-gray-500">{exp.company} · {exp.period}</p>
+                  <p className="text-[8px] text-gray-400 mt-0.5">{exp.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const renderElegantLayout = () => (
+    <div className="min-h-full" style={{ backgroundColor: "#faf9f7" }}>
+      {/* Elegant header */}
+      <div className="text-center py-6 px-4 border-b" style={{ borderColor: accentColor + "20" }}>
+        <div
+          className="w-14 h-14 rounded-full mx-auto mb-2 border-2"
+          style={{ borderColor: accentColor, backgroundColor: accentColor + "15" }}
+        />
+        <h1 className="text-base font-light tracking-wide" style={{ color: name ? "inherit" : "#9ca3af" }}>
+          {name || "Your Name"}
+        </h1>
+        <p className="text-[10px] mt-0.5 font-light tracking-wider uppercase" style={{ color: accentColor }}>
+          {title}
+        </p>
+        <div className="w-8 h-[1px] mx-auto mt-2" style={{ backgroundColor: accentColor + "40" }} />
+      </div>
+
+      <div className="p-4 space-y-4">
+        {/* Bio */}
+        <p className="text-[10px] text-gray-500 text-center leading-relaxed italic">{bio}</p>
+
+        {/* Skills */}
+        {skills.length > 0 && (
+          <div className="text-center">
+            <div className="flex flex-wrap justify-center gap-1.5">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-2.5 py-0.5 text-[9px] rounded-full border font-light"
+                  style={{
+                    borderColor: accentColor + "30",
+                    color: accentColor,
+                    backgroundColor: "transparent",
+                  }}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Projects */}
+        {projects.length > 0 && (
+          <div>
+            <h2 className="text-[10px] font-light uppercase tracking-[0.15em] text-center text-gray-400 mb-3">
+              Projects
+            </h2>
+            <div className="space-y-2">
+              {projects.map((project, i) => (
+                <div key={i} className="bg-white rounded-lg p-3 shadow-sm">
+                  <h3 className="text-[11px] font-medium">{project.title || "Untitled"}</h3>
+                  <p className="text-[9px] text-gray-500 mt-1">{project.description}</p>
+                  {project.tech && (
+                    <p className="text-[9px] mt-1" style={{ color: accentColor }}>
+                      {project.tech}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Experience */}
+        {experience.length > 0 && (
+          <div>
+            <h2 className="text-[10px] font-light uppercase tracking-[0.15em] text-center text-gray-400 mb-3">
+              Experience
+            </h2>
+            <div className="space-y-3">
+              {experience.map((exp, i) => (
+                <div key={i} className="bg-white rounded-lg p-3 shadow-sm">
+                  <div className="flex justify-between items-start">
+                    <h3 className="text-[11px] font-medium">{exp.role || "Role"}</h3>
+                    <span className="text-[8px] text-gray-400">{exp.period}</span>
+                  </div>
+                  <p className="text-[9px]" style={{ color: accentColor }}>{exp.company}</p>
+                  <p className="text-[8px] text-gray-400 mt-0.5">{exp.description}</p>
                 </div>
               ))}
             </div>
